@@ -1,0 +1,76 @@
+package views
+
+type Image struct {
+	Src string
+	Alt string
+}
+
+templ Layout(title string) {
+	<!DOCTYPE html>
+	<html lang="id">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>{ title }</title>
+			<link rel="stylesheet" href="/_astro/Footer.D5XEisBE.css"/>
+		</head>
+		<body>
+			@Navbar("home")
+			<main>
+				{ children... }
+			</main>
+			@Footer()
+		</body>
+	</html>
+}
+
+templ Navbar(activePage string) {
+	<nav class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-8 py-3.5 bg-[rgba(24,28,38,0.75)] backdrop-blur-md backdrop-saturate-150 border-b border-white/10 shadow-lg">
+		<div class="flex items-center">
+			<img src="/img/oguri.gif" alt="" class="w-10 h-10 rounded-lg"/>
+		</div>
+		<div class="flex items-center gap-1.5">
+			<a href="/#awal" class="px-4 py-2 rounded-full text-white/85 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white hover:-translate-y-0.5 bg-white/15 text-white">Home</a>
+			<a href="/#galeri" class="px-4 py-2 rounded-full text-white/85 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white hover:-translate-y-0.5">Galeri</a>
+			<a href="/about" class="px-4 py-2 rounded-full text-white/85 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white hover:-translate-y-0.5">Another?</a>
+			<a href="https://www.youtube.com/watch?v=xvFZjo5PgG0" class="px-4 py-2 rounded-full text-white/85 font-medium transition-all duration-200 hover:bg-white/10 hover:text-white hover:-translate-y-0.5" target="_blank" rel="noopener noreferrer">Tugas</a>
+		</div>
+	</nav>
+}
+
+templ Hero() {
+	<section class="w-full flex justify-center mt-22 px-6 py-10 pb-15" id="awal">
+		<div class="flex justify-center items-center gap-8 flex-col md:flex-row">
+			<img src="/img/hewwo.gif" class="w-full md:w-3/5 rounded-2xl shadow-xl" alt="Hewwo!"/>
+			<div class="flex flex-col">
+				<h1 class="text-3xl font-bold text-[#324053] mb-3">Portofolio uy</h1>
+				<p class="text-gray-800 text-lg max-w-64">I love this place</p>
+			</div>
+		</div>
+	</section>
+}
+
+templ Gallery(images []Image) {
+	<section class="flex flex-col items-center bg-white px-6 py-15" id="galeri">
+		<h2 class="text-2xl font-bold text-[#324053] mb-2 text-center">Proejct random</h2>
+		<p class="text-gray-500 mb-8 text-center">kumpulan project biasa</p>
+		<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4.5 w-full max-w-4xl">
+			for _, img := range images {
+				<img src={ img.Src } alt={ img.Alt } class="w-full h-36 object-cover rounded-xl shadow-md transition-all duration-250 hover:-translate-y-1.5 hover:scale-105 hover:shadow-lg"/>
+			}
+		</div>
+	</section>
+}
+
+templ Footer() {
+	<footer class="bg-[#181c26]/95 text-white/70 text-center p-6 text-sm">
+		<p>Kumpulan Projek yg gw bikin</p>
+	</footer>
+}
+
+templ IndexPage(images []Image) {
+	@Layout("My porto!!") {
+		@Hero()
+		@Gallery(images)
+	}
+}
