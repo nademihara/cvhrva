@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/portori-app:latest
+    container_name: portori-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html:z
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
