@@ -68,6 +68,21 @@ img {
   height: auto;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.spotlight-item,
+.gallery-item,
+.about-img-item {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
 /* ===== SCROLL REVEAL ===== */
 .reveal {
   opacity: 0;

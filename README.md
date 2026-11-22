@@ -1,66 +1,41 @@
-# Re:Task — Portfolio Site (Laravel Edition)
+# Re:Task — Portfolio Site
 
-Branch ini (`lrv`) adalah versi migrasi portfolio ke ekosistem **PHP (Laravel 13)** yang dijalankan sepenuhnya via **Podman & Podman Compose** (tanpa perlu install PHP/Composer di host OS).
+Portfolio statis ini menggunakan SvelteKit, Svelte, dan Bun. Halaman Home dan
+About diprerender saat build; runtime PHP dan Laravel tidak diperlukan.
 
----
+## Development
 
-## 🚀 Cara Menjalankan (Podman Compose)
-
-### 1. Jalankan Server
-Gunakan `podman-compose` langsung:
 ```sh
-podman-compose up -d
-```
-Atau gunakan script helper `./run.sh`:
-```sh
-./run.sh up
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Akses web di browser: **`http://localhost:8000`**
+Buka URL lokal yang dicetak Vite.
 
-### 2. Menghentikan Server
+## Build
+
 ```sh
-podman-compose down
+bun run build
+```
+
+Hasil statis berada di `build/`.
+
+## Docker / Podman
+
+Bangun dan jalankan container Nginx:
+
+```sh
+docker compose up --build
 # atau
-./run.sh down
+podman-compose up --build
 ```
 
-### 3. Perintah Artisan & Composer (via Container)
-```sh
-./run.sh artisan route:list
-./run.sh artisan test
-./run.sh composer install
-```
+Buka `http://localhost:8000`. Untuk menghentikan container, jalankan `docker
+compose down` atau `podman-compose down`.
 
----
+## Vercel
 
-## 📁 Struktur Laravel
-
-```
-app/
-  └── Http/Controllers/
-        └── PageController.php      ← Controller untuk data home & about
-resources/
-  └── views/
-        ├── layouts/
-        │     └── app.blade.php     ← Master layout (navbar, footer, lightbox)
-        └── pages/
-              ├── home.blade.php    ← Halaman utama
-              └── about.blade.php   ← Halaman about
-public/
-  ├── css/style.css                 ← Styling portfolio
-  ├── js/app.js                     ← Script interaksi (lightbox, observer, menu)
-  ├── img/                          ← Aset gambar & animasi webp
-  └── font/                         ← Font Montserrat
-compose.yaml                        ← Konfigurasi Podman Compose
-Containerfile                       ← Image PHP 8.4 CLI + Composer
-```
-
----
-
-## 🧪 Testing
-
-Jalankan test suite:
-```sh
-./run.sh test
-```
+`vercel.json` mengatur build Bun dan output statis `build/`. Pada project Vercel
+yang sebelumnya memakai preset **Container**, ubah Framework Preset ke **Other**
+dan pastikan build command `bun run build` serta output directory `build`.
+Setelah itu deploy dengan `vercel --prod` atau push ke branch yang terhubung.

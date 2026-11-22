@@ -1,0 +1,23 @@
+<script>
+    import { getContext } from 'svelte';
+    import { reveal } from '#lib/reveal.js';
+
+    let { image, alt, className, title, idx } = $props();
+    const openLightbox = getContext('openLightbox');
+</script>
+
+<button
+    class={className}
+    type="button"
+    aria-label={`Perbesar gambar ${title ?? alt}`}
+    use:reveal
+    onclick={(event) => openLightbox({ src: image, alt }, event.currentTarget)}
+>
+    <img src={image} {alt} loading="lazy" decoding="async" />
+    {#if title}
+        <div class="spotlight-caption">
+            <span class="title">{title}</span>
+            <span class="idx">{idx}</span>
+        </div>
+    {/if}
+</button>
