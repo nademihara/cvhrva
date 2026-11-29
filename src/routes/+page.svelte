@@ -57,7 +57,7 @@
 <!-- Bagian pembuka -->
 <section class="intro" id="pembuka">
     <div class="intro-inner reveal" use:reveal>
-        <div class="intro-meta">00 — Pengantar</div>
+        <div class="intro-meta">00 — Pengenalan?</div>
         <div class="intro-copy">
             <p>
                 Kenalin, gw <em>Andra</em> — siswa
@@ -112,7 +112,6 @@
                     Salah satu experience yang bener bener mengubah cara pandang
                     gw terhadap Dunia IT,terutama di bidang IT Networking!!
                     <br />
-                    Terima kasih juga
                 </p>
             </div>
         </div>
