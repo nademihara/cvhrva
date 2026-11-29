@@ -469,6 +469,50 @@ p em {
   opacity: 0.82;
 }
 
+/* ===== GALLERY HIGHLIGHT ===== */
+.gallery-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.gallery-item-feature::before {
+  display: none;
+}
+
+.gallery-item-feature img {
+  border-color: var(--ink);
+}
+
+.gallery-feature-copy {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.gallery-feature-idx {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.gallery-feature-copy h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0.75rem 0;
+}
+
+.gallery-feature-copy p {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
 /* ===== PROJECTS PAGE ===== */
 .project-item {
   cursor: default;
@@ -944,6 +988,11 @@ footer {
 
   .gallery-grid {
     columns: 3;
+  }
+
+  .gallery-feature {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 3rem;
   }
 
   .about-images {
