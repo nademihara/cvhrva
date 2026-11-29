@@ -4,26 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Another place that I love - Projek RPL XI TKJ1">
+  <meta name="theme-color" content="#F5F2EA">
   <title>Tentang - Re:Task</title>
   <link rel="icon" href="../img/oguri_anim_final.webp" type="image/webp">
+  <link rel="preload" href="../font/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
 </head>
 <body>
 
   <nav>
     <div class="nav-inner">
-      <a href="../index.html#awal" class="nav-logo">
-        <img src="../img/oguri_anim_final.webp" alt="Logo">
+      <a href="../index.html#awal" class="nav-logo" aria-label="Re:Task Beranda">
+        <img src="../img/logo.svg" alt="Logo" width="24" height="24" decoding="async">
         <span>Re:Task</span>
       </a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="nav-links">
         <span></span>
         <span></span>
       </button>
-      <div class="nav-links">
+      <div class="nav-links" id="nav-links">
         <a href="../index.html#awal">home</a>
         <a href="../index.html#galeri">galeri</a>
         <a href="../about/index.html" class="active">about</a>
@@ -41,14 +44,14 @@
       </div>
       <hr class="about-rule">
       <div class="about-images">
-        <div class="about-img-item reveal"><img src="../img/oguri_anim_final.webp" alt="oguri" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/pop_anim_final.webp" alt="pop" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/hewwo_anim_final.webp" alt="hewwo" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/arch.webp" alt="arch" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/rin.webp" alt="rin" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/womp.webp" alt="womp" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/cook.webp" alt="cook" loading="lazy"></div>
-        <div class="about-img-item reveal"><img src="../img/mambo.webp" alt="mambo" loading="lazy"></div>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar oguri"><img src="../img/oguri_anim_final.webp" alt="oguri" width="498" height="498" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar pop"><img src="../img/pop_anim_final.webp" alt="pop" width="498" height="498" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar hewwo"><img src="../img/hewwo_anim_final.webp" alt="hewwo" width="1280" height="720" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar arch"><img src="../img/arch.webp" alt="arch" width="600" height="199" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar rin"><img src="../img/rin.webp" alt="rin" width="482" height="481" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar womp"><img src="../img/womp.webp" alt="womp" width="428" height="291" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar cook"><img src="../img/cook.webp" alt="cook" width="225" height="224" loading="lazy" decoding="async"></button>
+        <button class="about-img-item reveal" type="button" aria-label="Perbesar gambar mambo"><img src="../img/mambo.webp" alt="mambo" width="722" height="785" loading="lazy" decoding="async"></button>
       </div>
     </div>
   </main>
@@ -66,76 +69,14 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>RPL XI TKJ1</span>
-      <span>call n build</span>
+      <span>XI RPL+TKJ 1 / XII TKJ 3</span>
+      <span>re: build</span>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <button class="lightbox-close" aria-label="Tutup">ESC</button>
-    <img class="lightbox-img" src="" alt="">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Penampil Gambar" inert>
+    <button class="lightbox-close" type="button" aria-label="Tutup penampil gambar">ESC</button>
+    <img class="lightbox-img" alt="">
   </div>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    setTimeout(() => {
-      document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
-    }, 1500);
-
-    const nav = document.querySelector('nav');
-
-    const toggle = document.querySelector('.nav-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    toggle.addEventListener('click', () => {
-      const open = toggle.classList.toggle('open');
-      navLinks.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        navLinks.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = lightbox.querySelector('.lightbox-img');
-
-    document.querySelectorAll('.gallery-item img, .spotlight-item img, .about-img-item img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  </script>
 </body>
 </html>

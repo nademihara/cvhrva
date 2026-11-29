@@ -1,6 +1,6 @@
 <h1>Halooo</h1>
 
-Portfolio site — HTML + CSS murni, tanpa JavaScript.
+Portfolio site — HTML + CSS + JavaScript murni, tanpa framework.
 
 ## Struktur
 ```

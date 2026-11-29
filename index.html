@@ -6,26 +6,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kumpulan tugas RPL - Nameless page: Recall">
-  <title>Re:Task</title>
+  <meta name="theme-color" content="#F5F2EA">
+  <title>Re:Task - Nameless page: Recall</title>
   <link rel="icon" href="img/oguri_anim_final.webp" type="image/webp">
+  <link rel="preload" href="font/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
   <nav>
     <div class="nav-inner">
-      <a href="index.html#awal" class="nav-logo">
-        <img src="img/oguri_anim_final.webp" alt="Logo">
+      <a href="index.html#awal" class="nav-logo" aria-label="Re:Task Beranda">
+        <img src="img/logo.svg" alt="Logo" width="24" height="24" decoding="async">
         <span>Re:Task</span>
       </a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="nav-links">
         <span></span>
         <span></span>
       </button>
-      <div class="nav-links">
+      <div class="nav-links" id="nav-links">
         <a href="index.html#awal" class="active">home</a>
         <a href="index.html#galeri">galeri</a>
         <a href="about/index.html">about</a>
@@ -38,12 +41,12 @@
     <section class="hero" id="awal">
       <div class="hero-inner">
         <div class="hero-text reveal">
-          <div class="hero-meta">RPL XI TKJ1 — Arsip Tugas</div>
-          <h1>Nameless page:<br><em>Recall</em></h1>
-          <p>call n build</p>
+          <div class="hero-meta">XI RPL/TKJ 1 &amp; XII TKJ 3 — Arsip</div>
+          <h1>RPL x TKJ<br><em>Recall</em></h1>
+          <p>Kumpulan Project Random aalsal jadi</p>
         </div>
         <div class="hero-visual reveal">
-          <img src="img/hewwo_anim_final.webp" alt="Hewwo" loading="lazy">
+          <img src="img/hewwo_anim_final.webp" alt="fig. 01 — Hewwo" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
           <p class="hero-caption">fig. 01 — Hewwo</p>
         </div>
       </div>
@@ -52,24 +55,31 @@
     <section class="spotlight" id="pilihan">
       <div class="spotlight-inner">
         <div class="spotlight-head reveal">
-          <h2>Yang paling sering dipanggil</h2>
-          <span>01 — 02</span>
+          <h2>Bidang yang paling dikuasai</h2>
+          <span>01 — 03</span>
         </div>
         <div class="spotlight-row">
-          <div class="spotlight-item reveal">
-            <img src="img/oguri_anim_final.webp" alt="oguri" loading="lazy">
+          <button class="spotlight-item reveal" type="button" aria-label="Perbesar gambar Linux">
+            <img src="img/linux.webp" alt="linux" width="960" height="960" loading="lazy" decoding="async">
             <div class="spotlight-caption">
-              <span class="title">Oguri</span>
-              <span class="idx">still / 01</span>
+              <span class="title">Linux</span>
+              <span class="idx">skill / 01</span>
             </div>
-          </div>
-          <div class="spotlight-item reveal">
-            <img src="img/rin.webp" alt="rin" loading="lazy">
+          </button>
+          <button class="spotlight-item reveal" type="button" aria-label="Perbesar gambar Mikrotik">
+            <img src="img/mikrotik.webp" alt="mikrotik" width="960" height="960" loading="lazy" decoding="async">
             <div class="spotlight-caption">
-              <span class="title">Rin</span>
-              <span class="idx">still / 02</span>
+              <span class="title">Mikrotik</span>
+              <span class="idx">skill / 02</span>
             </div>
-          </div>
+          </button>
+          <button class="spotlight-item reveal" type="button" aria-label="Perbesar gambar Cisco IOS/IOU">
+            <img src="img/cisco.webp" alt="cisco" width="400" height="400" loading="lazy" decoding="async">
+            <div class="spotlight-caption">
+              <span class="title">Cisco IOS/IOU</span>
+              <span class="idx">skill / 03</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -77,22 +87,22 @@
     <section class="gallery" id="galeri">
       <div class="gallery-inner">
         <div class="gallery-head reveal">
-          <h2>Index</h2>
+          <h2>list <em>Project</em></h2>
           <p>12 item — klik untuk perbesar</p>
         </div>
         <div class="gallery-grid">
-          <div class="gallery-item reveal"><img src="img/oguri_anim_final.webp" alt="oguri" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/pop_anim_final.webp" alt="pop" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/hewwo_anim_final.webp" alt="hewwo" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/arch.webp" alt="arch" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/rin.webp" alt="rin" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/womp.webp" alt="womp" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/cook.webp" alt="cook" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/mambo.webp" alt="mambo" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/niji.webp" alt="niji" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/ryo.webp" alt="ryo" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/kaga.webp" alt="kaga" loading="lazy"></div>
-          <div class="gallery-item reveal"><img src="img/tuff.webp" alt="tuff" loading="lazy"></div>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar oguri"><img src="img/oguri_anim_final.webp" alt="oguri" width="498" height="498" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar pop"><img src="img/pop_anim_final.webp" alt="pop" width="498" height="498" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar hewwo"><img src="img/hewwo_anim_final.webp" alt="hewwo" width="1280" height="720" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar arch"><img src="img/arch.webp" alt="arch" width="600" height="199" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar rin"><img src="img/rin.webp" alt="rin" width="482" height="481" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar womp"><img src="img/womp.webp" alt="womp" width="428" height="291" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar cook"><img src="img/cook.webp" alt="cook" width="225" height="224" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar mambo"><img src="img/mambo.webp" alt="mambo" width="722" height="785" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar niji"><img src="img/niji.webp" alt="niji" width="736" height="736" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar ryo"><img src="img/ryo.webp" alt="ryo" width="736" height="736" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar kaga"><img src="img/kaga.webp" alt="kaga" width="719" height="718" loading="lazy" decoding="async"></button>
+          <button class="gallery-item reveal" type="button" aria-label="Perbesar gambar tuff"><img src="img/tuff.webp" alt="tuff" width="720" height="405" loading="lazy" decoding="async"></button>
         </div>
       </div>
     </section>
@@ -111,76 +121,14 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>RPL XI TKJ1</span>
-      <span>call n build</span>
+      <span>XI RPL+TKJ 1 / XII TKJ 3</span>
+      <span>re: build</span>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <button class="lightbox-close" aria-label="Tutup">ESC</button>
-    <img class="lightbox-img" src="" alt="">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Penampil Gambar" inert>
+    <button class="lightbox-close" type="button" aria-label="Tutup penampil gambar">ESC</button>
+    <img class="lightbox-img" alt="">
   </div>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    setTimeout(() => {
-      document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
-    }, 1500);
-
-    const nav = document.querySelector('nav');
-
-    const toggle = document.querySelector('.nav-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    toggle.addEventListener('click', () => {
-      const open = toggle.classList.toggle('open');
-      navLinks.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        navLinks.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = lightbox.querySelector('.lightbox-img');
-
-    document.querySelectorAll('.gallery-item img, .spotlight-item img, .about-img-item img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  </script>
 </body>
 </html>
