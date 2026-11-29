@@ -109,8 +109,9 @@
                 <span class="gallery-feature-idx">highlight / 01</span>
                 <h3>Honorable mention, OJM 2026</h3>
                 <p>
-                    Salah satu experience yang bener bener mengubah cara pandang
-                    gw terhadap Dunia IT,terutama di bidang IT Networking!!
+                    Salah satu experience yang bener bener seru! Walaupun ga
+                    dapet juara, tapi experience,ilmu,networking ama senior itu
+                    udah worth banget buat gw!
                     <br />
                 </p>
             </div>

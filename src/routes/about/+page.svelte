@@ -26,6 +26,9 @@
             sebagainya.
         </p>
         <h1 class="hero-caption">Stats <em></em></h1>
+        <ul>
+            <li><small>dikit lagi</small></li>
+        </ul>
     </div>
     <hr class="about-rule" />
     <div class="about-images">

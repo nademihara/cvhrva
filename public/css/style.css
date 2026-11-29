@@ -25,6 +25,18 @@
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --max-width: 72rem;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #161411;
+  --paper-deep: #1F1C17;
+  --ink: #EDE8DC;
+  --ink-soft: #C7C0B0;
+  --ink-faint: #968E7E;
+  --rule: rgba(237, 232, 220, 0.18);
+  --stamp: #E06D50;
+  color-scheme: dark;
 }
 
 /* ===== RESET ===== */
@@ -61,8 +73,27 @@ body {
   color: var(--ink);
   line-height: 1.65;
   overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--stamp);
+  color: #F5F2EA;
+}
+
+h1,
+h2,
+h3 {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -162,6 +193,8 @@ nav {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  margin-left: auto;
+  margin-right: 1.25rem;
 }
 
 .nav-links a {
@@ -182,6 +215,34 @@ nav {
 .nav-links a.active {
   color: var(--ink);
   border-bottom-color: var(--stamp);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.theme-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
 }
 
 .nav-toggle {
@@ -256,17 +317,26 @@ nav {
 
 .hero-text h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 9vw, 7rem);
+  font-size: clamp(3rem, 9.5vw, 7.25rem);
   font-weight: 400;
   color: var(--ink);
-  letter-spacing: -0.04em;
-  line-height: 0.94;
-  margin-bottom: 1.75rem;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin-bottom: 1.5rem;
 }
 
 .hero-text h1 em {
   font-style: italic;
+  letter-spacing: -0.02em;
   color: var(--stamp);
+}
+
+.hero-welcome {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--ink);
 }
 
 /* Em di dalam paragraf: italic + cap merah. */
@@ -356,9 +426,16 @@ p em {
 }
 
 .intro-copy p {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--ink-soft);
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+.intro-copy p:first-child {
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .intro-copy p + p {
@@ -563,8 +640,9 @@ p em {
 }
 
 .gallery-feature-copy p {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.7;
   color: var(--ink-soft);
 }
 
@@ -583,10 +661,12 @@ p em {
 
 .project-title {
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   color: var(--ink);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .project-caption {
@@ -708,9 +788,9 @@ p em {
 
 .about-hero p {
   color: var(--ink-soft);
-  font-size: 1.0625rem;
-  max-width: 36rem;
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  max-width: 38rem;
+  line-height: 1.8;
 }
 
 .about-hero .meta {
@@ -776,6 +856,20 @@ p em {
 footer {
   background: var(--ink);
   color: var(--paper);
+}
+
+:root[data-theme="dark"] footer {
+  background: #0F0E0B;
+  color: var(--ink);
+  border-top: 2px solid var(--rule);
+}
+
+:root[data-theme="dark"] .footer-brand span {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .nav-backdrop {
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .footer-inner {
@@ -1208,7 +1302,65 @@ footer {
   .gallery-item:active,
   .about-img-item:active,
   .project-thumb:active,
-  .filter-btn:active {
+  .filter-btn:active,
+  .theme-toggle:active {
     transform: none;
   }
+}
+
+/* ===== EDITORIAL TYPOGRAPHY ===== */
+/* Headline serif besar + cap merah pada paragraf pembuka: gaya arsip cetak. */
+.hero-text h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.about-hero h1 {
+  font-size: clamp(2.75rem, 7.5vw, 5.5rem);
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+
+.spotlight-head h2,
+.gallery-feature-copy h3 {
+  font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+}
+
+.gallery-head h2 {
+  font-size: clamp(2rem, 5.5vw, 4rem);
+}
+
+.about-hero h1 em,
+.gallery-head h2 em {
+  letter-spacing: -0.02em;
+}
+
+.intro-copy > p:first-child::first-letter,
+.about-hero > p::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.6em;
+  font-weight: 400;
+  line-height: 0.78;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--stamp);
+}
+
+.intro-meta::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--stamp);
+  margin-bottom: 0.625rem;
+}
+
+.hero-meta,
+.intro-meta,
+.about-hero .meta,
+.spotlight-head span,
+.gallery-head p,
+.gallery-feature-idx {
+  letter-spacing: 0.12em;
 }

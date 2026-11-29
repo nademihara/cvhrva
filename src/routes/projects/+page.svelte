@@ -11,14 +11,22 @@
     let subCategories = $derived(
         activeCategory === "Semua"
             ? []
-            : ["Semua", ...Object.keys(projectCategories[activeCategory] ?? {})],
+            : [
+                  "Semua",
+                  ...Object.keys(projectCategories[activeCategory] ?? {}),
+              ],
     );
 
     let microCategories = $derived.by(() => {
         if (activeCategory === "Semua" || activeSub === "Semua") return [];
         const defined = projectCategories[activeCategory]?.[activeSub] ?? [];
         const fromItems = projects
-            .filter((p) => p.category === activeCategory && p.sub === activeSub && p.micro)
+            .filter(
+                (p) =>
+                    p.category === activeCategory &&
+                    p.sub === activeSub &&
+                    p.micro,
+            )
             .map((p) => p.micro);
         return ["Semua", ...new Set([...defined, ...fromItems])];
     });
@@ -46,10 +54,10 @@
 </script>
 
 <svelte:head>
-    <title>Projects - Re:Task</title>
+    <title>about</title>
     <meta
         name="description"
-        content="Daftar project yang dikerjakan - Re:Task"
+        content="Daftar project yang dikerjakan - Re: portofolio"
     />
 </svelte:head>
 
@@ -58,8 +66,8 @@
         <div class="meta">Arsip Karya</div>
         <h1>List <em>Project</em><br />yang gw kerjain</h1>
         <p>
-            Kumpulan project berdasarkan kategori, sub-project, dan mikro
-            sub-project. Klik gambar untuk perbesar atau buka tautannya.
+            Awalnya sih ini tempat buat nyimpen project / tugas RPL waktu itu
+            cuman yaa sekarang mending di campur2 ajalah
         </p>
     </div>
     <hr class="about-rule" />
@@ -109,7 +117,11 @@
 
     <div class="gallery-head reveal" use:reveal>
         <h2>
-            <em>{activeCategory === "Semua" ? "Semua Project" : activeCategory}</em>
+            <em
+                >{activeCategory === "Semua"
+                    ? "Semua Project"
+                    : activeCategory}</em
+            >
             {#if activeSub !== "Semua"}
                 — {activeSub}
             {/if}
@@ -117,7 +129,7 @@
                 / {activeMicro}
             {/if}
         </h2>
-        <p>{filteredProjects.length} item — klik gambar untuk perbesar</p>
+        <p>{filteredProjects.length} item — klik gambar buwat liat inpo</p>
     </div>
 
     {#if filteredProjects.length > 0}
@@ -135,7 +147,8 @@
                     />
                     <div class="project-meta">
                         <span class="project-tag">
-                            {item.category} · {item.sub}{#if item.micro} · {item.micro}{/if}
+                            {item.category} · {item.sub}{#if item.micro}
+                                · {item.micro}{/if}
                         </span>
                         <h3 class="project-title">{item.title}</h3>
                         <p class="project-caption">{item.caption}</p>

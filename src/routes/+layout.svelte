@@ -12,6 +12,20 @@
     let isAbout = $derived(page.url.pathname.startsWith("/about"));
     let isProjects = $derived(page.url.pathname.startsWith("/projects"));
     let activeSection = $state("awal");
+    let theme = $state("light");
+
+    $effect(() => {
+        theme = document.documentElement.dataset.theme || "light";
+    });
+
+    function toggleTheme() {
+        const next = theme === "dark" ? "light" : "dark";
+        theme = next;
+        document.documentElement.dataset.theme = next;
+        try {
+            localStorage.setItem("theme", next);
+        } catch {}
+    }
 
     $effect(() => {
         if (!isHome) return;
@@ -65,7 +79,10 @@
 </script>
 
 <svelte:head>
-    <meta name="theme-color" content="#F5F2EA" />
+    <meta
+        name="theme-color"
+        content={theme === "dark" ? "#161411" : "#F5F2EA"}
+    />
 </svelte:head>
 
 <svelte:window
@@ -86,18 +103,6 @@
         >
             <span>@nadecnode</span>
         </a>
-        <button
-            class="nav-toggle"
-            class:open={menuOpen}
-            aria-label="Buka Menu Navigasi"
-            aria-expanded={menuOpen}
-            aria-controls="nav-links"
-            type="button"
-            onclick={() => (menuOpen = !menuOpen)}
-        >
-            <span></span>
-            <span></span>
-        </button>
         <button
             type="button"
             class="nav-backdrop"
@@ -142,6 +147,31 @@
                 onclick={() => (menuOpen = false)}>Coba klik ini</a
             >
         </div>
+        <div class="nav-actions">
+            <button
+                type="button"
+                class="theme-toggle"
+                aria-label={theme === "dark"
+                    ? "Aktifkan mode terang"
+                    : "Aktifkan mode gelap"}
+                aria-pressed={theme === "dark"}
+                onclick={toggleTheme}
+            >
+                {theme === "dark" ? "☀ light" : "☾ dark"}
+            </button>
+            <button
+                class="nav-toggle"
+                class:open={menuOpen}
+                aria-label="Buka Menu Navigasi"
+                aria-expanded={menuOpen}
+                aria-controls="nav-links"
+                type="button"
+                onclick={() => (menuOpen = !menuOpen)}
+            >
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
 </nav>
 
@@ -153,7 +183,7 @@
     <!-- Project -- footer -->
     <div class="footer-inner">
         <div class="footer-brand">
-            <span>Re: Build</span>
+            <span>Re: portofolio</span>
             <p>When yh</p>
         </div>
         <div class="footer-links" aria-label="Tautan media sosial">
@@ -196,7 +226,7 @@
     </div>
     <div class="footer-bottom">
         <span>XI RPL+TKJ 1 / XII TKJ 3</span>
-        <span>re: build</span>
+        <span>re: portofolio</span>
     </div>
 </footer>
 
