@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "createdAt": 1788091868147,
+    "framework": "container",
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}
