@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar project yang dikerjakan - Re:Task">
+  <meta name="theme-color" content="#F5F2EA">
+  <title>Projects - Re:Task</title>
+  <link rel="icon" href="../img/oguri_anim_final.webp" type="image/webp">
+  <link rel="preload" href="../font/Montserrat-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+  <script src="../projects.js" defer></script>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html#awal" class="nav-logo" aria-label="Re:Task Beranda">
+        <img src="../img/logo.svg" alt="Logo" width="24" height="24" decoding="async">
+        <span>Re:Task</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html#awal">home</a>
+        <a href="../index.html#galeri">galeri</a>
+        <a href="../projects/index.html" class="active">projects</a>
+        <a href="../about/index.html">about</a>
+        <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0" target="_blank" rel="noopener noreferrer">tugas</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="about-main">
+    <div class="about-content">
+      <div class="about-hero reveal">
+        <div class="meta">Arsip Karya</div>
+        <h1>List <em>Project</em><br>yang gw kerjain</h1>
+        <p>Kumpulan project berdasarkan kategori, sub-project, dan mikro sub-project. Klik gambar untuk perbesar atau buka tautannya.</p>
+      </div>
+      <hr class="about-rule">
+
+      <div class="project-filters" id="project-filters" aria-label="Filter kategori project">
+        <div class="filter-row" id="filter-category"></div>
+        <div class="filter-row filter-sub" id="filter-sub" hidden></div>
+        <div class="filter-row filter-sub filter-micro" id="filter-micro" hidden></div>
+      </div>
+
+      <div class="gallery-head reveal">
+        <h2 id="project-heading"><em>Semua Project</em></h2>
+        <p id="project-count">4 item — klik gambar untuk perbesar</p>
+      </div>
+
+      <div class="gallery-grid" id="project-grid">
+        <article class="gallery-item project-item reveal" data-category="IT Network" data-sub="Mikrotik" data-micro="Firewall">
+          <button class="project-thumb" type="button" aria-label="Perbesar gambar Routing &amp; Firewall Mikrotik" data-title="Routing &amp; Firewall Mikrotik" data-idx="IT Network / Mikrotik / Firewall" data-caption="Konfigurasi firewall, VLAN, dan manajemen bandwidth dasar." data-url="https://github.com">
+            <img src="../img/mikrotik.webp" alt="Routing Mikrotik" width="960" height="960" loading="lazy" decoding="async">
+          </button>
+          <div class="project-meta">
+            <span class="project-tag">IT Network · Mikrotik · Firewall</span>
+            <h3 class="project-title">Routing &amp; Firewall Mikrotik</h3>
+            <p class="project-caption">Konfigurasi firewall, VLAN, dan manajemen bandwidth dasar.</p>
+            <a class="project-link" href="https://github.com" target="_blank" rel="noopener noreferrer">Buka project ↗</a>
+          </div>
+        </article>
+        <article class="gallery-item project-item reveal" data-category="IT Network" data-sub="Cisco" data-micro="OSPF">
+          <button class="project-thumb" type="button" aria-label="Perbesar gambar Simulasi Cisco IOS" data-title="Simulasi Cisco IOS" data-idx="IT Network / Cisco / OSPF" data-caption="Topologi OSPF dan trunking switch di Cisco IOS/IOU." data-url="https://github.com">
+            <img src="../img/cisco.webp" alt="Simulasi Cisco IOS" width="400" height="400" loading="lazy" decoding="async">
+          </button>
+          <div class="project-meta">
+            <span class="project-tag">IT Network · Cisco · OSPF</span>
+            <h3 class="project-title">Simulasi Cisco IOS</h3>
+            <p class="project-caption">Topologi OSPF dan trunking switch di Cisco IOS/IOU.</p>
+            <a class="project-link" href="https://github.com" target="_blank" rel="noopener noreferrer">Buka project ↗</a>
+          </div>
+        </article>
+        <article class="gallery-item project-item reveal" data-category="IT Network" data-sub="Lainnya" data-micro="Linux Server">
+          <button class="project-thumb" type="button" aria-label="Perbesar gambar Home Lab Linux" data-title="Home Lab Linux" data-idx="IT Network / Lainnya / Linux Server" data-caption="Setup server Debian/Arch buat self-host dan latihan CLI." data-url="https://github.com">
+            <img src="../img/linux.webp" alt="Home Lab Linux" width="960" height="960" loading="lazy" decoding="async">
+          </button>
+          <div class="project-meta">
+            <span class="project-tag">IT Network · Lainnya · Linux Server</span>
+            <h3 class="project-title">Home Lab Linux</h3>
+            <p class="project-caption">Setup server Debian/Arch buat self-host dan latihan CLI.</p>
+            <a class="project-link" href="https://github.com" target="_blank" rel="noopener noreferrer">Buka project ↗</a>
+          </div>
+        </article>
+        <article class="gallery-item project-item reveal" data-category="Programming" data-sub="Web App" data-micro="Frontend">
+          <button class="project-thumb" type="button" aria-label="Perbesar gambar Portfolio Re:Task" data-title="Portfolio Re:Task" data-idx="Programming / Web App / Frontend" data-caption="Web arsip tugas dan project dengan SvelteKit." data-url="https://github.com">
+            <img src="../img/arch.webp" alt="Portfolio Re:Task" width="600" height="199" loading="lazy" decoding="async">
+          </button>
+          <div class="project-meta">
+            <span class="project-tag">Programming · Web App · Frontend</span>
+            <h3 class="project-title">Portfolio Re:Task</h3>
+            <p class="project-caption">Web arsip tugas dan project dengan SvelteKit.</p>
+            <a class="project-link" href="https://github.com" target="_blank" rel="noopener noreferrer">Buka project ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="project-empty" id="project-empty" hidden>Belum ada project di filter ini. Pilih “Semua” untuk melihat arsip lengkap.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>Re:Task</span>
+        <p>Kumpulan Projek yg gw bikin</p>
+      </div>
+      <div class="footer-links" id="footer-links" aria-label="Tautan media sosial"></div>
+    </div>
+    <div class="footer-bottom">
+      <span>XI RPL+TKJ 1 / XII TKJ 3</span>
+      <span>re: build</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Penampil Gambar" inert>
+    <button class="lightbox-close" type="button" aria-label="Tutup penampil gambar">ESC</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" alt="">
+      <figcaption class="lightbox-caption">
+        <div class="lightbox-caption-head">
+          <span class="lightbox-title"></span>
+          <span class="lightbox-idx" hidden></span>
+        </div>
+        <p class="lightbox-desc" hidden></p>
+        <a class="lightbox-link" target="_blank" rel="noopener noreferrer" hidden>Buka project ↗</a>
+      </figcaption>
+    </figure>
+  </div>
+</body>
+</html>
