@@ -1,20 +1,24 @@
 <script>
-    import ImageButton from '#lib/ImageButton.svelte';
-    import { galleries, spotlights } from '#lib/data.js';
-    import { reveal } from '#lib/reveal.js';
+    import ImageButton from "#lib/ImageButton.svelte";
+    import { galleries, spotlights } from "#lib/data.js";
+    import { reveal } from "#lib/reveal.js";
 </script>
 
 <svelte:head>
     <title>Re:Task - Nameless page: Recall</title>
-    <meta name="description" content="Kumpulan tugas RPL - Nameless page: Recall" />
+    <meta
+        name="description"
+        content="Kumpulan tugas RPL - Nameless page: Recall"
+    />
 </svelte:head>
 
 <section class="hero" id="awal">
     <div class="hero-inner">
         <div class="hero-text reveal" use:reveal>
-            <div class="hero-meta">RPL XI TKJ1 — Arsip Tugas</div>
-            <h1>Nameless page:<br /><em>Recall</em></h1>
-            <p>call n build</p>
+            <!-- Bagian buat judul atas -->
+            <div class="hero-meta">XI RPL/TKJ 1 & XII TKJ 3 — Arsip</div>
+            <h1>RPL x TKJ<br /><em>Recall</em></h1>
+            <p>Kumpulan Project Random aalsal jadi</p>
         </div>
         <div class="hero-visual reveal" use:reveal>
             <img
@@ -29,11 +33,14 @@
     </div>
 </section>
 
+<section class="section-break"></section>
+
+<!-- Bagian ke 2 -->
 <section class="spotlight" id="pilihan">
     <div class="spotlight-inner">
         <div class="spotlight-head reveal" use:reveal>
-            <h2>Yang paling sering dipanggil</h2>
-            <span>01 — {String(spotlights.length).padStart(2, '0')}</span>
+            <h2>Bidang yang paling dikuasai</h2>
+            <span>01 — {String(spotlights.length).padStart(2, "0")}</span>
         </div>
         <div class="spotlight-row">
             {#each spotlights as item (item.image)}
@@ -52,7 +59,8 @@
 <section class="gallery" id="galeri">
     <div class="gallery-inner">
         <div class="gallery-head reveal" use:reveal>
-            <h2>Index</h2>
+            <!-- Galeri -->
+            <h2>list <em>Project</em></h2>
             <p>{galleries.length} item — klik untuk perbesar</p>
         </div>
         <div class="gallery-grid">

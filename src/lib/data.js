@@ -1,16 +1,35 @@
 export const spotlights = [
+    // {
+    //     title: 'Oguri',
+    //     idx: 'still / 01',
+    //     image: '/img/oguri_anim_final.webp',
+    //     alt: 'oguri',
+    // },
+    // {
+    //     title: 'Rin',
+    //     idx: 'still / 02',
+    //     image: '/img/rin.webp',
+    //     alt: 'rin',
+    // },
     {
-        title: 'Oguri',
-        idx: 'still / 01',
-        image: '/img/oguri_anim_final.webp',
-        alt: 'oguri',
+        title: 'Linux',
+        idx: 'skill / 01',
+        image: '/img/linux.webp',
+        alt: 'linux',
     },
     {
-        title: 'Rin',
-        idx: 'still / 02',
-        image: '/img/rin.webp',
-        alt: 'rin',
+        title: 'Mikrotik',
+        idx: 'skill / 02',
+        image: '/img/mikrotik.webp',
+        alt: 'mikrotik',
     },
+    {
+        title: 'Cisco IOS/IOU',
+        idx: 'skill / 03',
+        image: '/img/cisco.webp',
+        alt: 'cisco',
+    },
+
 ];
 
 export const galleries = [

@@ -1,7 +1,8 @@
 # Re:Task — Portfolio Site
 
 Portfolio statis ini menggunakan SvelteKit, Svelte, dan Bun. Halaman Home dan
-About diprerender saat build; runtime PHP dan Laravel tidak diperlukan.
+About diprerender saat build, sehingga hasilnya langsung bisa disajikan sebagai
+file statis.
 
 ## Development
 
