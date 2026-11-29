@@ -17,9 +17,15 @@
         <div class="meta">RPL XI TKJ1</div>
         <h1><em>Another</em> place<br />that I used to call <em>home</em></h1>
         <p>
-            "It means everything to me, even if it's just a small kind of
-            dedication"
+            Yo,my name is <em>Harviandra</em>, gw <em>Anak SMK Jurusan TKJ</em>
+            biasa yang kebetulan punya <em>hobi di dunia Teknologi</em>. Sampai
+            saat ini,gw terus belajar,mempelajari segala hal yang gw perlukan
+            untuk bisa bersaing dengan banyaknya lulusan di luar sana. Gw punya
+            hobi mendalam dan suka mengulik banyak hal yang berbau Teknologi
+            komputer,entah itu desain grafis, jaringan komputer,programming,dan
+            sebagainya.
         </p>
+        <h1 class="hero-caption">Stats <em></em></h1>
     </div>
     <hr class="about-rule" />
     <div class="about-images">

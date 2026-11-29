@@ -5,11 +5,8 @@
 </script>
 
 <svelte:head>
-    <title>Re:Task - Nameless page: Recall</title>
-    <meta
-        name="description"
-        content="Kumpulan tugas RPL - Nameless page: Recall"
-    />
+    <title>cvhrv</title>
+    <meta name="description" content="recall memories" />
 </svelte:head>
 
 <section class="hero" id="awal">
@@ -17,16 +14,8 @@
         <div class="hero-text reveal" use:reveal>
             <!-- Bagian buat judul atas -->
             <div class="hero-meta">XI RPL/TKJ 1 & XII TKJ 3 — Arsip</div>
-            <h1>RPL x TKJ<br /><em>Recall</em></h1>
-            <p>
-                Singkat aja,gw siswa <em> SMKN 2 Kota Ternate</em> & <br />
-                <em>SMK Pasundan Rancaekek</em>
-            </p>
-            <br />
-            <p>
-                Simpel,nama gw Andra,gw punya hobi eksplorasi mendalam ekosistem
-                IT modern
-            </p>
+            <h1>Hello, it's me!<br /><em>Harviandra!</em></h1>
+            <p class="hero-welcome">Hello, Hi, <em>Welcome!!</em></p>
         </div>
         <div class="hero-visual reveal" use:reveal>
             <img
@@ -37,29 +26,22 @@
                 decoding="async"
             />
             <p class="hero-caption">fig. 01 — Hewwo</p>
-            <div class="hero-meta"></div>
             <ul>
                 <li>
                     <p class="hero-caption">
                         Nama: <em class="emc">Harviandra</em>
                     </p>
                 </li>
-            </ul>
-            <ul>
                 <li>
                     <p class="hero-caption">
                         Kelas: <em class="emc">XII TKJ 3</em>
                     </p>
                 </li>
-            </ul>
-            <ul>
                 <li>
                     <p class="hero-caption">
                         TTL: <em class="emc">Ternate, 28 Februari 2009</em>
                     </p>
                 </li>
-            </ul>
-            <ul>
                 <li>
                     <p class="hero-caption">
                         Jurusan: <em class="emc"
@@ -72,7 +54,23 @@
     </div>
 </section>
 
-<section class="section-break"></section>
+<!-- Bagian pembuka -->
+<section class="intro" id="pembuka">
+    <div class="intro-inner reveal" use:reveal>
+        <div class="intro-meta">00 — Pengantar</div>
+        <div class="intro-copy">
+            <p>
+                Kenalin, gw <em>Andra</em> — siswa
+                <em>SMKN 2 Kota Ternate</em> &amp;
+                <em>SMK Pasundan Rancaekek</em>.
+            </p>
+            <p>
+                Gw punya ketertarikan buat ngulik dan eksplorasi ekosistem IT,
+                mulai dari jaringan, Linux, sampai bikin berbagai project.
+            </p>
+        </div>
+    </div>
+</section>
 
 <!-- Bagian ke 2 -->
 <section class="spotlight" id="pilihan">
@@ -98,18 +96,25 @@
 <section class="gallery" id="galeri">
     <div class="gallery-inner">
         <div class="gallery-head reveal" use:reveal>
-            <!-- Galeri -->
-            <h2>list <em>Project</em></h2>
-            <p>{galleries.length} item — klik untuk perbesar</p>
+            <h2>list <em>Kenangan / Experience</em></h2>
+            <p>Liat <em>liat</em></p>
         </div>
-        <div class="gallery-grid">
-            {#each galleries as item (item.image)}
-                <ImageButton
-                    className="gallery-item reveal"
-                    image={item.image}
-                    alt={item.alt}
-                />
-            {/each}
+        <div class="gallery-feature reveal" use:reveal>
+            <ImageButton
+                className="gallery-item gallery-item-feature"
+                image="/img/OJM/fav.webp"
+                alt="Finalis -- Olimpiade Jaringan Mikrotik Tahun 2026"
+            />
+            <div class="gallery-feature-copy">
+                <span class="gallery-feature-idx">highlight / 01</span>
+                <h3>Honorable mention, OJM 2026</h3>
+                <p>
+                    Salah satu experience yang bener bener mengubah cara pandang
+                    gw terhadap Dunia IT,terutama di bidang IT Networking!!
+                    <br />
+                    Terima kasih juga
+                </p>
+            </div>
         </div>
     </div>
 </section>
