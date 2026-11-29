@@ -5,10 +5,12 @@
     let { children } = $props();
     let menuOpen = $state(false);
     let activeImage = $state(null);
+    // state nutup yagn paling utama
     let closeButton = $state();
     let lastActiveElement = null;
     let isHome = $derived(page.url.pathname === "/");
     let isAbout = $derived(page.url.pathname.startsWith("/about"));
+    let isProjects = $derived(page.url.pathname.startsWith("/projects"));
 
     // fungsi membuka lightbox
     async function openLightbox(image, trigger) {
@@ -73,6 +75,11 @@
             >
             <a href="/#galeri" onclick={() => (menuOpen = false)}>galeri</a>
             <a
+                href="/projects/"
+                class:active={isProjects}
+                onclick={() => (menuOpen = false)}>projects</a
+            >
+            <a
                 href="/about/"
                 class:active={isAbout}
                 onclick={() => (menuOpen = false)}>about</a
@@ -87,7 +94,7 @@
     </div>
 </nav>
 
-<main class={isAbout ? "about-main" : ""}>
+<main class={isAbout || isProjects ? "about-main" : ""}>
     {@render children()}
 </main>
 
@@ -101,6 +108,7 @@
         <div class="footer-links">
             <a href="/#awal">home</a>
             <a href="/#galeri">galeri</a>
+            <a href="/projects/">projects</a>
             <a href="/about/">about</a>
         </div>
     </div>
@@ -128,11 +136,34 @@
             bind:this={closeButton}
             onclick={closeLightbox}>ESC</button
         >
-        <img
-            class="lightbox-img"
-            src={activeImage.src}
-            alt={activeImage.alt}
-            decoding="async"
-        />
+        <figure class="lightbox-figure">
+            <img
+                class="lightbox-img"
+                src={activeImage.src}
+                alt={activeImage.alt}
+                decoding="async"
+            />
+            <figcaption class="lightbox-caption">
+                <div class="lightbox-caption-head">
+                    <span class="lightbox-title"
+                        >{activeImage.title ?? activeImage.alt}</span
+                    >
+                    {#if activeImage.idx}
+                        <span class="lightbox-idx">{activeImage.idx}</span>
+                    {/if}
+                </div>
+                {#if activeImage.caption}
+                    <p class="lightbox-desc">{activeImage.caption}</p>
+                {/if}
+                {#if activeImage.url}
+                    <a
+                        class="lightbox-link"
+                        href={activeImage.url}
+                        target="_blank"
+                        rel="noopener noreferrer">Buka project ↗</a
+                    >
+                {/if}
+            </figcaption>
+        </figure>
     </div>
 {/if}
