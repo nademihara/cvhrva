@@ -1,0 +1,36 @@
+# Dependencies
+/node_modules
+
+# Build outputs
+/.svelte-kit
+/build
+
+# Environment & secrets
+/.env
+/.env.*
+
+# Vercel (local project link & tokens)
+/.vercel
+
+# Logs
+*.log
+
+# IDEs, Editors & OS Files
+.DS_Store
+Thumbs.db
+/.vscode
+/.idea
+/.nova
+/.zed
+*.swp
+*.swo
+*~
+
+# AI Agents & Assistants (Never commit or push)
+/.agents
+/AGENTS.md
+/CLAUDE.md
+/skills-lock.json
+/.cursor/
+/.codex
+/.antigravity
