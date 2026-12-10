@@ -1,5 +1,21 @@
 /* ===== TYPOGRAPHY ===== */
 @font-face {
+  font-family: 'Instrument Serif';
+  src: url('/font/InstrumentSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/font/InstrumentSerif-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Montserrat';
   src: url('/font/Montserrat-VariableFont_wght.woff2') format('woff2'),
     url('/font/Montserrat-VariableFont_wght.ttf') format('truetype');

@@ -253,6 +253,8 @@
                 class="lightbox-img"
                 src={activeImage.src}
                 alt={activeImage.alt}
+                width={activeImage.width}
+                height={activeImage.height}
                 decoding="async"
             />
             <figcaption class="lightbox-caption">

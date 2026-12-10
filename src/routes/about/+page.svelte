@@ -36,7 +36,10 @@
             <ImageButton
                 className="about-img-item reveal"
                 image={item.image}
+                thumbnail={item.thumbnail}
                 alt={item.alt}
+                width={item.width}
+                height={item.height}
             />
         {/each}
     </div>

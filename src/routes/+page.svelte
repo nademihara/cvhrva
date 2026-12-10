@@ -1,26 +1,35 @@
 <script>
     import ImageButton from "#lib/ImageButton.svelte";
-    import { galleries, spotlights } from "#lib/data.js";
+    import { spotlights } from "#lib/data.js";
     import { reveal } from "#lib/reveal.js";
 </script>
 
 <svelte:head>
     <title>cvhrv</title>
     <meta name="description" content="recall memories" />
+    <link
+        rel="preload"
+        href="/img/hewwo-hero.webp"
+        as="image"
+        type="image/webp"
+        fetchpriority="high"
+    />
 </svelte:head>
 
 <section class="hero" id="awal">
     <div class="hero-inner">
-        <div class="hero-text reveal" use:reveal>
+        <div class="hero-text">
             <!-- Bagian buat judul atas -->
             <div class="hero-meta">XI RPL/TKJ 1 & XII TKJ 3 — Arsip</div>
             <h1>Hello, it's me!<br /><em>Harviandra!</em></h1>
             <p class="hero-welcome">Hello, Hi, <em>Welcome!!</em></p>
         </div>
-        <div class="hero-visual reveal" use:reveal>
+        <div class="hero-visual">
             <img
-                src="/img/hewwo_anim_final.webp"
+                src="/img/hewwo-hero.webp"
                 alt="fig. 01 — Hewwo"
+                width="640"
+                height="360"
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
@@ -84,9 +93,12 @@
                 <ImageButton
                     className="spotlight-item reveal"
                     image={item.image}
+                    thumbnail={item.thumbnail}
                     alt={item.alt}
                     title={item.title}
                     idx={item.idx}
+                    width={item.width}
+                    height={item.height}
                 />
             {/each}
         </div>
@@ -103,7 +115,10 @@
             <ImageButton
                 className="gallery-item gallery-item-feature"
                 image="/img/OJM/fav.webp"
+                thumbnail="/img/OJM/fav-thumb.webp"
                 alt="Finalis -- Olimpiade Jaringan Mikrotik Tahun 2026"
+                width={640}
+                height={427}
             />
             <div class="gallery-feature-copy">
                 <span class="gallery-feature-idx">highlight / 01</span>

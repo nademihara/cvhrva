@@ -64,10 +64,9 @@
 <div class="about-content">
     <div class="about-hero reveal" use:reveal>
         <div class="meta">Arsip Karya</div>
-        <h1>List <em>Project</em><br />yang gw kerjain</h1>
+        <h1>List <em>Project</em><br /></h1>
         <p>
-            Awalnya sih ini tempat buat nyimpen project / tugas RPL waktu itu
-            cuman yaa sekarang mending di campur2 ajalah
+            Project yang gw kerjain,haha
         </p>
     </div>
     <hr class="about-rule" />
@@ -139,11 +138,14 @@
                     <ImageButton
                         className="project-thumb"
                         image={item.image}
+                        thumbnail={item.thumbnail}
                         alt={item.alt}
                         title={item.title}
                         idx={`${item.category} / ${item.sub}${item.micro ? ` / ${item.micro}` : ""}`}
                         caption={item.caption}
                         url={item.url}
+                        width={item.width}
+                        height={item.height}
                     />
                     <div class="project-meta">
                         <span class="project-tag">
